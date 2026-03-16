@@ -1,0 +1,15 @@
+drops {
+  android_build_drop {
+    build_id: "15033539"
+    target: "train_build"
+    source_file: "mainline-sdks/for-CinnamonBun-build/current/com.google.android.webapp/sdk/webapp-module-sdk-current.zip"
+  }
+  dest_file: "current/current.zip"
+  version: ""
+  version_group: ""
+  git_project: "platform/prebuilts/module_sdk/WebApp"
+  git_branch: "main"
+  transform: TRANSFORM_UNZIP
+  transform_options {
+  }
+}
