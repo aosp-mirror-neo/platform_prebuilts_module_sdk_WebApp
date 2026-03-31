@@ -1,0 +1,86 @@
+// This is auto-generated. DO NOT EDIT.
+
+package {
+    // A default list here prevents the license LSC from adding its own list which would
+    // be unnecessary as every module in the sdk already has its own licenses property.
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+apex_contributions_defaults {
+    name: "webapp-module-sdk.contributions",
+    contents: ["prebuilt_framework-webapp"],
+}
+
+prebuilt_bootclasspath_fragment {
+    name: "com.android.webapp-bootclasspath-fragment",
+    visibility: ["//visibility:public"],
+    apex_available: ["com.android.webapp"],
+    licenses: ["webapp-module-sdk_Android-Apache-2.0"],
+    contents: ["framework-webapp"],
+    fragments: [
+        {
+            apex: "com.android.art",
+            module: "art-bootclasspath-fragment",
+        },
+    ],
+    dex_preopt: {
+        profile_guided: true,
+    },
+    hidden_api: {
+        annotation_flags: "hiddenapi/annotation-flags.csv",
+        metadata: "hiddenapi/metadata.csv",
+        index: "hiddenapi/index.csv",
+        signature_patterns: "hiddenapi/signature-patterns.csv",
+        filtered_stub_flags: "hiddenapi/filtered-stub-flags.csv",
+        filtered_flags: "hiddenapi/filtered-flags.csv",
+    },
+}
+
+java_sdk_library_import {
+    name: "framework-webapp",
+    visibility: ["//visibility:public"],
+    apex_available: ["com.android.webapp"],
+    licenses: ["webapp-module-sdk_Android-Apache-2.0"],
+    shared_library: false,
+    permitted_packages: [
+        "android.content.pm.webapp",
+        "com.android.webapp",
+    ],
+    public: {
+        jars: ["sdk_library/public/framework-webapp-stubs.jar"],
+        stub_srcs: ["sdk_library/public/framework-webapp.srcjar"],
+        current_api: "sdk_library/public/framework-webapp.txt",
+        removed_api: "sdk_library/public/framework-webapp-removed.txt",
+        annotations: "sdk_library/public/framework-webapp_annotations.zip",
+        sdk_version: "module_current",
+    },
+    system: {
+        jars: ["sdk_library/system/framework-webapp-stubs.jar"],
+        stub_srcs: ["sdk_library/system/framework-webapp.srcjar"],
+        current_api: "sdk_library/system/framework-webapp.txt",
+        removed_api: "sdk_library/system/framework-webapp-removed.txt",
+        annotations: "sdk_library/system/framework-webapp_annotations.zip",
+        sdk_version: "module_current",
+    },
+    module_lib: {
+        jars: ["sdk_library/module-lib/framework-webapp-stubs.jar"],
+        stub_srcs: ["sdk_library/module-lib/framework-webapp.srcjar"],
+        current_api: "sdk_library/module-lib/framework-webapp.txt",
+        removed_api: "sdk_library/module-lib/framework-webapp-removed.txt",
+        annotations: "sdk_library/module-lib/framework-webapp_annotations.zip",
+        sdk_version: "module_current",
+    },
+}
+
+license {
+    name: "webapp-module-sdk_Android-Apache-2.0",
+    visibility: ["//visibility:private"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["licenses/build/soong/licenses/LICENSE"],
+}
+
+license {
+    name: "webapp-module-sdk_opensourcerequest",
+    visibility: ["//visibility:private"],
+    license_text: ["licenses/build/soong/licenses/opensourcerequest"],
+}
