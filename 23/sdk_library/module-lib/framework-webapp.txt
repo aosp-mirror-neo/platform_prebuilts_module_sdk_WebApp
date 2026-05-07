@@ -1,0 +1,10 @@
+// Signature format: 6.0
+// - style=java
+package android.content.pm.webapp {
+
+  public class WebAppFrameworkInitializer {
+    method public static void registerServiceWrappers();
+  }
+
+}
+
